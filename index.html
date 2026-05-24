@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Belajar Diagram Gambar!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2ECC71;--gd:#27AE60;--gl:#EAFAF1;
+  --blue:#3498DB;--bd:#2980B9;--bl:#EBF5FB;
+  --orange:#F39C12;--ol:#FEF9E7;
+  --purple:#9B59B6;--pl:#F5EEF8;
+  --red:#E74C3C;--rl:#FDEDEC;
+  --pink:#FF6B9D;--teal:#1ABC9C;--yellow:#F1C40F;
+  --bg:#FFF8EE;--text:#2C3E50;--tl:#7F8C8D;
+  --r:22px;--rs:14px;
+  --sh:0 10px 30px rgba(0,0,0,0.11);--ss:0 4px 14px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ========== HERO ========== */
+.hero{
+  position:relative;overflow:hidden;min-height:520px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#0a0015;padding-bottom:70px;
+}
+#starfield{position:absolute;inset:0;pointer-events:none;}
+.aurora{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(99,0,255,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 60%, rgba(0,200,150,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 80%, rgba(255,60,130,0.25) 0%, transparent 50%);
+  animation:auroraShift 8s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{filter:hue-rotate(0deg) brightness(1);}
+  100%{filter:hue-rotate(40deg) brightness(1.2);}
+}
+.hero-inner{position:relative;z-index:3;text-align:center;padding:2rem 1.5rem 0;}
+
+/* big mascot */
+.mascot-wrap{position:relative;display:inline-block;margin-bottom:14px;}
+.mascot-glow{
+  position:absolute;inset:-20px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,215,0,0.5),transparent 70%);
+  animation:glowPulse 2.5s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{transform:scale(1);opacity:0.7;}50%{transform:scale(1.15);opacity:1;}}
+.mascot{font-size:100px;display:block;animation:mascotFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,215,0,0.8));}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-20px) rotate(4deg);}}
+
+/* title */
+.hero-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.2rem,7vw,4rem);
+  background:linear-gradient(90deg,#FFD700 0%,#FF6B9D 25%,#7EB8F7 50%,#2ECC71 75%,#FFD700 100%);
+  background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimmer 3.5s linear infinite;
+  letter-spacing:2px;line-height:1.1;margin-bottom:10px;
+  filter:drop-shadow(0 4px 16px rgba(255,215,0,0.3));
+}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:300%}}
+
+.hero-sub{
+  color:rgba(255,255,255,0.9);font-size:1.1rem;font-weight:700;
+  display:inline-block;padding:8px 24px;border-radius:50px;margin-bottom:18px;
+  background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(8px);letter-spacing:1px;
+}
+
+/* floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;animation:orbFloat 10s ease-in-out infinite;}
+.orb1{width:300px;height:300px;background:rgba(99,0,255,0.25);top:-80px;left:-80px;animation-duration:12s;}
+.orb2{width:250px;height:250px;background:rgba(0,200,150,0.2);top:20%;right:-60px;animation-duration:9s;animation-delay:-3s;}
+.orb3{width:200px;height:200px;background:rgba(255,60,130,0.2);bottom:15%;left:10%;animation-duration:11s;animation-delay:-5s;}
+.orb4{width:180px;height:180px;background:rgba(255,215,0,0.15);bottom:5%;right:15%;animation-duration:8s;animation-delay:-2s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(20px,-30px) scale(1.05);}66%{transform:translate(-15px,20px) scale(0.95);}}
+
+/* floating emojis */
+.floatie{position:absolute;font-size:clamp(18px,3vw,28px);pointer-events:none;animation:floatie 12s ease-in-out infinite;opacity:0.5;}
+@keyframes floatie{0%{transform:translateY(0) rotate(0);opacity:0.4;}50%{transform:translateY(-40px) rotate(20deg);opacity:0.7;}100%{transform:translateY(0) rotate(0);opacity:0.4;}}
+
+/* hero wave */
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;z-index:2;}
+
+/* ========== MAIN ========== */
+main{max-width:900px;margin:0 auto;padding:1.4rem 1.2rem 5rem;position:relative;z-index:1;}
+
+/* ========== NAV ========== */
+.nav-wrap{
+  background:white;border-radius:50px;box-shadow:var(--sh);
+  padding:6px;display:flex;gap:4px;margin-bottom:2rem;overflow-x:auto;scrollbar-width:none;
+}
+.nav-wrap::-webkit-scrollbar{display:none;}
+.tab-btn{
+  flex-shrink:0;padding:10px 20px;border-radius:50px;border:none;
+  background:transparent;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;
+  cursor:pointer;transition:all .25s;color:var(--tl);white-space:nowrap;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,var(--green),var(--teal));color:white;
+  box-shadow:0 4px 16px rgba(46,204,113,.45);transform:scale(1.04);
+}
+.tab-btn:hover:not(.active){background:var(--gl);color:var(--gd);}
+
+/* ========== SECTIONS ========== */
+.section{display:none;}
+.section.active{display:block;animation:fadeUp .4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ========== CARDS ========== */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:1.8rem;margin-bottom:1.5rem;border:2.5px solid transparent;}
+.cg{border-color:#A9DFBF;background:linear-gradient(145deg,#EAFAF1,#fff);}
+.cb{border-color:#AED6F1;background:linear-gradient(145deg,#EBF5FB,#fff);}
+.co{border-color:#FAD7A0;background:linear-gradient(145deg,#FEF9E7,#fff);}
+.cp{border-color:#D7BDE2;background:linear-gradient(145deg,#F5EEF8,#fff);}
+.cd{background:linear-gradient(145deg,#1a1a2e,#16213e);color:white;border-color:#533483;}
+.ctitle{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+
+/* ========== INTRO ========== */
+/* story scene */
+.story-scene{
+  background:linear-gradient(180deg,#0a0015,#1a0035,#2d0060);
+  border-radius:var(--r);overflow:hidden;padding:2.2rem 1.5rem 1.8rem;text-align:center;
+  position:relative;margin-bottom:1.5rem;
+  box-shadow:0 20px 60px rgba(99,0,255,0.3),inset 0 1px 0 rgba(255,255,255,0.1);
+  border:2px solid rgba(255,255,255,0.08);
+}
+.scene-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.ss{position:absolute;border-radius:50%;background:white;animation:twinkle 2s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1);}50%{opacity:.9;transform:scale(1.3);}}
+
+.shop-btn-wrap{display:inline-block;position:relative;margin:1.2rem auto;}
+.shop-glow{position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,0,0.6),transparent 70%);animation:glowPulse 2s ease-in-out infinite;pointer-events:none;}
+.shop-btn{
+  font-size:88px;cursor:pointer;display:block;
+  filter:drop-shadow(0 0 24px rgba(255,200,0,0.9));
+  animation:mascotFloat 3s ease-in-out infinite;
+  transition:transform .2s;
+  background:none;border:none;
+}
+.shop-btn:hover{transform:scale(1.12)!important;}
+.shop-btn:active{transform:scale(0.95)!important;}
+
+.scene-title{font-family:'Fredoka One',cursive;font-size:1.9rem;color:white;margin-bottom:6px;text-shadow:0 0 30px rgba(200,100,255,0.8);}
+.scene-sub{color:rgba(255,255,255,0.75);font-weight:700;font-size:0.95rem;}
+.click-hint{
+  margin-top:14px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.25);
+  border-radius:50px;padding:7px 20px;color:rgba(255,255,255,0.85);font-size:0.85rem;font-weight:800;
+  display:inline-block;animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+
+/* TOKO MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s;
+  backdrop-filter:blur(6px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{
+  background:linear-gradient(145deg,#1a0035,#0a1628);
+  border:2px solid rgba(255,255,255,0.12);border-radius:28px;
+  padding:0;max-width:680px;width:95%;position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 60px rgba(99,0,255,0.3);
+  transform:scale(.85) translateY(30px);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s;opacity:0;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0);opacity:1;}
+.modal-header{
+  background:linear-gradient(135deg,#FF6B35,#FF4444,#CC2200);
+  border-radius:28px 28px 0 0;padding:1.4rem 1.6rem 1rem;text-align:center;position:relative;overflow:hidden;
+}
+.modal-header::before{
+  content:'🔥🔥🔥';position:absolute;top:6px;right:12px;font-size:18px;opacity:.6;
+}
+.modal-header h2{font-family:'Fredoka One',cursive;color:white;font-size:1.6rem;text-shadow:0 3px 10px rgba(0,0,0,0.4);}
+.modal-header p{color:rgba(255,255,255,0.85);font-weight:700;font-size:0.88rem;margin-top:4px;}
+.modal-close{
+  position:absolute;top:14px;right:16px;background:rgba(255,255,255,0.2);border:none;
+  color:white;font-size:1.4rem;cursor:pointer;border-radius:50%;width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.4);transform:scale(1.1);}
+.modal-body{padding:1.4rem 1.6rem 1.8rem;}
+
+/* toko chaos */
+.toko-scene{
+  background:linear-gradient(180deg,#FFE8D0 0%,#FFD5A8 40%,#FFCB8E 100%);
+  border-radius:var(--rs);padding:1.2rem;margin-bottom:1.2rem;
+  border:3px solid #FF8C42;position:relative;overflow:hidden;min-height:260px;
+}
+.toko-scene::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,140,66,0.08) 0px,rgba(255,140,66,0.08) 1px,transparent 1px,transparent 40px),
+  repeating-linear-gradient(0deg,rgba(255,140,66,0.08) 0px,rgba(255,140,66,0.08) 1px,transparent 1px,transparent 40px);
+}
+.toko-shelf{display:flex;align-items:flex-end;gap:0;position:relative;margin-bottom:10px;}
+.shelf-plank{
+  flex:1;background:linear-gradient(180deg,#A0522D,#8B4513);
+  border-radius:4px;padding:6px 4px;border-top:6px solid #CD853F;
+  display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:60px;align-content:flex-end;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+.shelf-plank+.shelf-plank{margin-left:6px;}
+.toy-item{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:clamp(16px,3.5vw,22px);line-height:1;
+  animation:chaosWiggle calc(1.5s + var(--d,0s)) ease-in-out infinite;
+  cursor:default;position:relative;
+}
+@keyframes chaosWiggle{
+  0%,100%{transform:rotate(var(--r1,0deg)) translateY(0);}
+  25%{transform:rotate(var(--r2,3deg)) translateY(-2px);}
+  75%{transform:rotate(var(--r3,-3deg)) translateY(2px);}
+}
+.toy-label{font-size:7px;font-weight:800;color:rgba(0,0,0,0.5);margin-top:1px;}
+
+/* floor chaos */
+.toko-floor{
+  background:linear-gradient(180deg,#D4A574,#C8956A);
+  border-radius:var(--rs);padding:10px;margin-top:6px;min-height:80px;position:relative;
+  border:2px solid #B8845A;overflow:hidden;
+}
+.floor-item{position:absolute;font-size:clamp(14px,3vw,20px);animation:floorWiggle calc(2s + var(--d,0s)) ease-in-out infinite;}
+@keyframes floorWiggle{0%,100%{transform:rotate(var(--r,0deg));}50%{transform:rotate(calc(var(--r,0deg) + 10deg));}}
+.toko-sign{
+  background:linear-gradient(135deg,#FF6B35,#FF4444);border-radius:10px;
+  padding:8px 14px;text-align:center;margin-bottom:10px;border:2px solid #CC2200;
+  box-shadow:0 4px 10px rgba(255,68,68,0.3);
+}
+.toko-sign .t1{font-family:'Fredoka One',cursive;color:white;font-size:1.3rem;text-shadow:0 2px 6px rgba(0,0,0,0.3);}
+.toko-sign .t2{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+
+/* chaos labels */
+.chaos-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center;}
+.chaos-tag{
+  background:rgba(255,255,255,0.9);border-radius:50px;padding:4px 12px;
+  font-size:0.78rem;font-weight:800;border:2px solid;display:flex;align-items:center;gap:4px;
+}
+
+/* speech bubble in modal */
+.modal-bubble{
+  background:rgba(255,255,255,0.95);border-radius:16px;padding:14px 16px;
+  border-left:5px solid var(--orange);font-weight:700;font-size:0.95rem;line-height:1.6;
+  color:var(--text);box-shadow:var(--ss);
+}
+.modal-bubble strong{color:#C0392B;}
+
+/* CPA cards */
+.cpa-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1rem 0;}
+@media(max-width:500px){.cpa-row{grid-template-columns:1fr;}}
+.cpa-c{background:linear-gradient(135deg,#2ECC71,#1ABC9C);color:white;border-radius:var(--rs);padding:16px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.cpa-c:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,0.18);}
+.cpa-c.blue{background:linear-gradient(135deg,#3498DB,#2980B9);}
+.cpa-c.orange{background:linear-gradient(135deg,#F39C12,#E67E22);}
+.cpa-n{font-family:'Fredoka One',cursive;font-size:2.6rem;opacity:.2;position:absolute;top:2px;right:8px;}
+.cpa-ico{font-size:38px;margin-bottom:6px;display:block;}
+.cpa-lbl{font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:3px;}
+.cpa-desc{font-size:0.78rem;opacity:.9;font-weight:700;line-height:1.4;}
+.cpa-bdg{display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.35);border-radius:50px;padding:2px 10px;font-size:.7rem;font-weight:800;margin-top:5px;}
+
+/* tujuan */
+.tujuan-list{display:flex;flex-direction:column;gap:10px;}
+.tujuan-item{display:flex;align-items:flex-start;gap:14px;background:white;border-radius:var(--rs);padding:14px 16px;box-shadow:var(--ss);border-left:5px solid var(--green);transition:transform .2s;}
+.tujuan-item:nth-child(2){border-left-color:var(--blue);}
+.tujuan-item:nth-child(3){border-left-color:var(--orange);}
+.tujuan-item:hover{transform:translateX(5px);}
+.tujuan-num{width:36px;height:36px;border-radius:50%;background:var(--green);color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tujuan-item:nth-child(2) .tujuan-num{background:var(--blue);}
+.tujuan-item:nth-child(3) .tujuan-num{background:var(--orange);}
+.tujuan-text{font-size:.95rem;font-weight:700;line-height:1.5;}
+
+/* fun fact */
+.ff{display:flex;gap:12px;align-items:flex-start;background:white;border-radius:var(--rs);padding:13px 15px;box-shadow:var(--ss);margin-bottom:9px;transition:transform .2s;}
+.ff:hover{transform:translateY(-2px);}
+.ff-i{font-size:28px;flex-shrink:0;}
+.ff p{font-size:.92rem;font-weight:700;line-height:1.5;}
+
+/* start btn */
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(135deg,var(--green),var(--teal));color:white;
+  font-family:'Fredoka One',cursive;font-size:1.3rem;padding:16px 44px;
+  border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 8px 26px rgba(46,204,113,.45);transition:all .25s;
+  width:100%;max-width:340px;margin:0 auto;
+}
+.start-btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 36px rgba(46,204,113,.55);}
+
+/* ========== KELOMPOKKAN ========== */
+.info-row{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#E8F8F5,#EBF5FB);border-radius:var(--rs);padding:14px;margin-bottom:1rem;border:2px solid #A9DFBF;}
+.info-row .ico{font-size:26px;flex-shrink:0;}
+.info-row p{font-size:.9rem;font-weight:700;line-height:1.5;}
+
+.pool-lbl{font-size:.82rem;font-weight:800;color:var(--tl);margin-bottom:6px;}
+.benda-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:90px;background:#F0FDF4;border:2.5px dashed #6FCF97;border-radius:var(--rs);padding:14px;margin-bottom:1.2rem;}
+.benda-item{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:26px;border:2.5px solid transparent;transition:all .2s;user-select:none;box-shadow:var(--ss);}
+.benda-item:hover{transform:scale(1.15) rotate(-4deg);}
+.benda-item.sel{outline:3px solid var(--orange);transform:scale(1.2);box-shadow:0 6px 20px rgba(243,156,18,.5);}
+.benda-item.pensil{background:#FFF9C4;border-color:#F9CA24;}
+.benda-item.penghapus{background:#FDECEA;border-color:#FC5C65;}
+.benda-item.crayon{background:#E8F5E9;border-color:#26de81;}
+.benda-item.penggaris{background:#E3F2FD;border-color:#45AAF2;}
+
+.kotak-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:1.2rem;}
+@media(min-width:580px){.kotak-grid{grid-template-columns:repeat(4,1fr);}}
+.kotak{border-radius:var(--rs);padding:12px;min-height:115px;border:2.5px dashed;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .2s;cursor:pointer;}
+.kotak:hover{transform:scale(1.04);}
+.kotak.lit{transform:scale(1.06);filter:brightness(1.06);}
+.klabel{font-weight:800;font-size:.82rem;margin-bottom:3px;display:flex;align-items:center;gap:4px;}
+.kotak-pensil{background:#FFFDE7;border-color:#F9CA24;}
+.kotak-penghapus{background:#FFF0EF;border-color:#FC5C65;}
+.kotak-crayon{background:#F0FFF4;border-color:#26de81;}
+.kotak-penggaris{background:#EFF8FF;border-color:#45AAF2;}
+.kotak-items{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:34px;}
+.kcount{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-top:3px;}
+.khint{font-size:.7rem;color:var(--tl);font-weight:700;text-align:center;}
+
+.result-box{display:none;background:linear-gradient(135deg,#E8F8F5,#EBF5FB);border:2.5px solid var(--green);border-radius:var(--rs);padding:14px;align-items:flex-start;gap:12px;}
+.result-box.show{display:flex;animation:fadeUp .4s ease;}
+.result-box .ico{font-size:30px;flex-shrink:0;}
+
+/* ========== BTN ========== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:all .22s;box-shadow:0 4px 14px rgba(0,0,0,.12);}
+.btng{background:linear-gradient(135deg,var(--green),var(--teal));color:white;}
+.btng:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(46,204,113,.45);}
+.btnb{background:linear-gradient(135deg,var(--blue),#6DB9EF);color:white;}
+.btnb:hover{transform:translateY(-3px);}
+.btno{background:linear-gradient(135deg,var(--orange),#F1948A);color:white;}
+.btno:hover{transform:translateY(-3px);}
+.btn-grp{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:1.2rem;}
+
+/* ========== DIAGRAM ========== */
+.diagram-board{background:linear-gradient(180deg,#F0FDF8,#FAFFFE);border:2.5px solid #A9DFBF;border-radius:var(--r);padding:1.4rem;margin-bottom:1rem;box-shadow:inset 0 2px 8px rgba(46,204,113,.06);}
+.dboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px dashed #A9DFBF;}
+.dboard-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--gd);}
+.legend-pill{background:var(--gl);border:1.5px solid #A9DFBF;border-radius:50px;padding:4px 12px;font-size:.78rem;font-weight:800;color:var(--gd);display:flex;align-items:center;gap:5px;}
+.drow{display:flex;align-items:center;margin-bottom:12px;gap:10px;}
+.dlabel{width:108px;font-weight:800;font-size:.84rem;flex-shrink:0;display:flex;align-items:center;gap:5px;}
+.dcells{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-height:38px;align-items:center;}
+.dcell{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:var(--ss);animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{transform:scale(0) rotate(-20deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.dcell.pensil{background:#FFF9C4;border:2px solid #F9CA24;}
+.dcell.penghapus{background:#FDECEA;border:2px solid #FC5C65;}
+.dcell.crayon{background:#E8F5E9;border:2px solid #26de81;}
+.dcell.penggaris{background:#E3F2FD;border:2px solid #45AAF2;}
+.djml{font-family:'Fredoka One',cursive;font-size:1.4rem;width:34px;text-align:center;flex-shrink:0;}
+.dsep{border:none;border-top:1.5px dashed #D5F5E3;margin:3px 0 10px;}
+
+.add-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1rem;}
+@media(min-width:530px){.add-grid{grid-template-columns:repeat(4,1fr);}}
+.add-btn{padding:12px 8px;border-radius:var(--rs);border:2.5px solid;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;background:white;}
+.ab-p{border-color:#F9CA24;color:#C7920A;} .ab-p:hover{background:#FFF9C4;transform:translateY(-3px);}
+.ab-h{border-color:#FC5C65;color:#C0392B;} .ab-h:hover{background:#FDECEA;transform:translateY(-3px);}
+.ab-c{border-color:#26de81;color:#1E8449;} .ab-c:hover{background:#E8F5E9;transform:translateY(-3px);}
+.ab-g{border-color:#45AAF2;color:#1A5276;} .ab-g:hover{background:#E3F2FD;transform:translateY(-3px);}
+
+/* ========== TABEL ========== */
+.tabel-hero{
+  background:linear-gradient(135deg,#1a1a2e,#0f3460,#533483);
+  border-radius:var(--r);padding:2rem;text-align:center;margin-bottom:1.4rem;color:white;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(99,0,255,.3);
+}
+.tabel-hero::before{content:'📋';position:absolute;font-size:140px;opacity:.05;right:-10px;bottom:-20px;}
+.tabel-hero h2{font-family:'Fredoka One',cursive;font-size:1.7rem;margin-bottom:6px;}
+.tabel-hero p{opacity:.85;font-weight:700;font-size:.95rem;}
+
+/* data table */
+.dtable-wrap{overflow-x:auto;border-radius:var(--rs);}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;}
+thead th{background:linear-gradient(135deg,var(--green),var(--teal));color:white;font-family:'Fredoka One',cursive;font-size:.98rem;padding:13px 14px;text-align:center;}
+thead th:first-child{border-radius:14px 0 0 14px;}
+thead th:last-child{border-radius:0 14px 14px 0;}
+tbody tr td{padding:12px 14px;background:white;text-align:center;font-weight:700;font-size:.93rem;box-shadow:0 3px 10px rgba(0,0,0,.06);}
+tbody tr td:first-child{border-radius:14px 0 0 14px;text-align:left;}
+tbody tr td:last-child{border-radius:0 14px 14px 0;}
+tbody tr.rbest td{background:linear-gradient(135deg,#EAFAF1,#F0FFF4);}
+tbody tr.rleast td{background:linear-gradient(135deg,#FDECEA,#FFF0EF);}
+.tag{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.76rem;font-weight:800;}
+.tbest{background:var(--green);color:white;}
+.tleast{background:var(--red);color:white;}
+
+/* angka tabel section */
+.angka-tabel{
+  background:linear-gradient(145deg,#fff9f0,#fff);border:2.5px solid #FAD7A0;
+  border-radius:var(--r);padding:1.6rem;margin-bottom:1.4rem;box-shadow:var(--sh);
+}
+.angka-tabel .ctitle{color:#A04000;}
+.angka-row{
+  display:flex;align-items:center;border-radius:var(--rs);overflow:hidden;
+  margin-bottom:10px;box-shadow:var(--ss);
+}
+.angka-label{
+  flex:0 0 120px;padding:12px 14px;font-weight:800;font-size:.9rem;
+  display:flex;align-items:center;gap:6px;
+}
+.angka-bar-wrap{flex:1;padding:8px 12px;background:white;}
+.angka-bar-bg{height:28px;border-radius:50px;background:#F5F5F5;overflow:hidden;position:relative;}
+.angka-bar-fill{height:100%;border-radius:50px;display:flex;align-items:center;padding-left:10px;transition:width 1s cubic-bezier(.25,.46,.45,.94);}
+.angka-num{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:'Fredoka One',cursive;font-size:1.1rem;}
+.angka-end{flex:0 0 80px;padding:10px 12px;font-weight:700;font-size:.8rem;text-align:center;}
+
+/* CPA compare */
+.cpa-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1.2rem;}
+@media(max-width:520px){.cpa-compare{grid-template-columns:1fr;}}
+.cpa-box{border-radius:var(--rs);padding:16px;text-align:center;transition:transform .22s;cursor:default;}
+.cpa-box:hover{transform:translateY(-5px);}
+.cpa-box.c{background:linear-gradient(145deg,#E8F8F5,#EAFAF1);border:2px solid #A9DFBF;}
+.cpa-box.p{background:linear-gradient(145deg,#EBF5FB,#E8F4FD);border:2px solid #AED6F1;}
+.cpa-box.a{background:linear-gradient(145deg,#FEF9E7,#FFF3CD);border:2px solid #FAD7A0;}
+.cpa-box-ico{font-size:36px;margin-bottom:7px;display:block;}
+.cpa-box-title{font-weight:800;font-size:.92rem;margin-bottom:3px;}
+.cpa-box-sub{font-size:.76rem;color:var(--tl);font-weight:700;line-height:1.4;}
+.cpa-bdg2{display:inline-block;color:white;border-radius:50px;padding:2px 10px;font-size:.7rem;font-weight:800;margin-top:6px;}
+
+/* ========== KUIS ========== */
+.kuis-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:10px;}
+.kuis-title{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--orange);}
+.score-pill{background:linear-gradient(135deg,var(--orange),#F1948A);color:white;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:7px 20px;border-radius:50px;box-shadow:0 4px 12px rgba(243,156,18,.4);}
+.progress-bar{height:16px;background:#F0F0F0;border-radius:50px;overflow:hidden;border:2px solid #D5D8DC;margin-bottom:1.2rem;}
+.progress-fill{height:100%;border-radius:50px;transition:width .5s ease;background:linear-gradient(90deg,var(--green),var(--teal),var(--blue));background-size:200%;animation:pgShimmer 2s linear infinite;}
+@keyframes pgShimmer{0%{background-position:0%}100%{background-position:200%}}
+.prog-row{display:flex;justify-content:space-between;font-size:.82rem;font-weight:800;color:var(--tl);margin-bottom:6px;}
+.qcard{background:white;border-radius:var(--r);padding:1.8rem;box-shadow:var(--sh);border:2.5px solid #AED6F1;margin-bottom:1rem;}
+.qnum{display:inline-block;background:linear-gradient(135deg,var(--blue),#6DB9EF);color:white;font-family:'Fredoka One',cursive;font-size:.9rem;padding:4px 14px;border-radius:50px;margin-bottom:12px;}
+.qtext{font-size:1.1rem;font-weight:800;margin-bottom:1rem;line-height:1.5;}
+.mini-diag{background:linear-gradient(145deg,#F0FDF8,white);border:2px solid #A9DFBF;border-radius:var(--rs);padding:12px;margin-bottom:14px;}
+.qdr{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:.85rem;font-weight:700;}
+.qdl{width:84px;font-size:.77rem;}
+.qcells{display:flex;gap:3px;flex-wrap:wrap;}
+.qcell{width:24px;height:24px;border-radius:6px;font-size:12px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(0,0,0,.08);}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:480px){.opts{grid-template-columns:1fr;}}
+.opt{padding:14px 13px;border-radius:var(--rs);border:2.5px solid #D5D8DC;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:all .22s;text-align:left;display:flex;align-items:center;gap:7px;line-height:1.4;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--bl);transform:translateY(-3px);box-shadow:var(--ss);}
+.opt.correct{border-color:var(--green);background:var(--gl);color:var(--gd);animation:cpop .5s ease;}
+.opt.wrong{border-color:var(--red);background:var(--rl);color:var(--red);}
+@keyframes cpop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.fbmsg{padding:13px 16px;border-radius:var(--rs);font-weight:800;font-size:.93rem;margin-top:12px;display:none;align-items:center;gap:10px;}
+.fbmsg.show{display:flex;animation:fadeUp .3s ease;}
+.fb-ok{background:var(--gl);color:var(--gd);border:2px solid var(--green);}
+.fb-ng{background:var(--rl);color:var(--red);border:2px solid var(--red);}
+/* result */
+.kuis-result{display:none;text-align:center;padding:2.5rem 1rem;background:white;border-radius:var(--r);box-shadow:var(--sh);border:2.5px solid #FAD7A0;}
+.kuis-result.show{display:block;animation:fadeUp .5s ease;}
+.result-emo{font-size:90px;display:block;margin-bottom:12px;animation:mascotFloat 2s ease-in-out infinite;}
+.result-title{font-family:'Fredoka One',cursive;font-size:2.2rem;margin-bottom:8px;}
+.result-stars{font-size:40px;letter-spacing:8px;margin:10px 0;}
+.result-score{font-size:1rem;color:var(--tl);font-weight:700;margin-bottom:16px;}
+.res-bar{height:18px;background:#F0F0F0;border-radius:50px;overflow:hidden;border:2px solid #D5D8DC;max-width:280px;margin:0 auto;}
+.res-bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green),var(--teal));transition:width 1s .3s ease;}
+/* confetti */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <canvas id="starfield"></canvas>
+  <div class="aurora"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div>
+
+  <!-- floating emojis -->
+  <span class="floatie" style="top:8%;left:4%;--d:0s;">✏️</span>
+  <span class="floatie" style="top:15%;right:6%;--d:1.5s;">📊</span>
+  <span class="floatie" style="top:55%;left:2%;--d:3s;">🖍️</span>
+  <span class="floatie" style="top:60%;right:3%;--d:0.8s;">📏</span>
+  <span class="floatie" style="top:30%;left:8%;--d:2.2s;">⭐</span>
+  <span class="floatie" style="top:75%;left:15%;--d:1s;">🌟</span>
+  <span class="floatie" style="top:20%;right:15%;--d:2.8s;">💫</span>
+  <span class="floatie" style="top:80%;right:12%;--d:1.8s;">🎉</span>
+
+  <div class="hero-inner">
+    <div class="mascot-wrap">
+      <div class="mascot-glow"></div>
+      <span class="mascot">📊</span>
+    </div>
+    <h1 class="hero-title">Belajar Diagram Gambar!</h1>
+    <div class="hero-sub">Yuk Jadi Detektif Data! 🕵️</div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,36 C180,72 360,0 540,36 C720,72 900,0 1080,36 C1260,72 1350,18 1440,36 L1440,72 L0,72 Z" fill="#FFF8EE"/>
+  </svg>
+</header>
+
+<!-- ===== TOKO MODAL ===== -->
+<div class="modal-overlay" id="tokoModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal(null,true)">✕</button>
+      <h2>🏪 Toko Serba Ada Pak Adi</h2>
+      <p>Semua barang campur-baur dan berantakan!</p>
+    </div>
+    <div class="modal-body">
+      <div class="toko-scene" id="tokoScene">
+        <!-- PAPAN NAMA -->
+        <div class="toko-sign">
+          <div class="t1">🏪 TOKO SERBA ADA</div>
+          <div class="t2">✨ Alat Tulis &amp; Mainan — Buka Setiap Hari ✨</div>
+        </div>
+        <!-- RAK 1 -->
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <div class="shelf-plank" style="flex:2">
+            <span class="toy-item" style="--r1:-8deg;--r2:5deg;--r3:-12deg;--d:0.2s">✏️<span class="toy-label">pensil</span></span>
+            <span class="toy-item" style="--r1:12deg;--r2:-6deg;--r3:10deg;--d:0.7s">🖍️<span class="toy-label">crayon</span></span>
+            <span class="toy-item" style="--r1:-5deg;--r2:14deg;--r3:-8deg;--d:0.3s">📏<span class="toy-label">penggaris</span></span>
+            <span class="toy-item" style="--r1:9deg;--r2:-10deg;--r3:7deg;--d:1s">✏️<span class="toy-label">pensil</span></span>
+            <span class="toy-item" style="--r1:-12deg;--r2:8deg;--r3:-5deg;--d:0.5s">🟥<span class="toy-label">penghapus</span></span>
+            <span class="toy-item" style="--r1:6deg;--r2:-14deg;--r3:11deg;--d:1.3s">🖍️<span class="toy-label">crayon</span></span>
+          </div>
+          <div class="shelf-plank" style="flex:1">
+            <span class="toy-item" style="--r1:15deg;--r2:-8deg;--r3:12deg;--d:0.9s">✏️<span class="toy-label">pensil</span></span>
+            <span class="toy-item" style="--r1:-10deg;--r2:14deg;--r3:-6deg;--d:0.4s">🟥<span class="toy-label">penghapus</span></span>
+            <span class="toy-item" style="--r1:7deg;--r2:-5deg;--r3:15deg;--d:1.1s">📏<span class="toy-label">penggaris</span></span>
+          </div>
+        </div>
+        <!-- RAK 2 -->
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <div class="shelf-plank" style="flex:1">
+            <span class="toy-item" style="--r1:-14deg;--r2:9deg;--r3:-7deg;--d:0.6s">🖍️<span class="toy-label">crayon</span></span>
+            <span class="toy-item" style="--r1:10deg;--r2:-12deg;--r3:8deg;--d:0.2s">✏️<span class="toy-label">pensil</span></span>
+            <span class="toy-item" style="--r1:-6deg;--r2:13deg;--r3:-10deg;--d:1.4s">🟥<span class="toy-label">penghapus</span></span>
+          </div>
+          <div class="shelf-plank" style="flex:2">
+            <span class="toy-item" style="--r1:11deg;--r2:-7deg;--r3:14deg;--d:0.8s">📏<span class="toy-label">penggaris</span></span>
+            <span class="toy-item" style="--r1:-9deg;--r2:11deg;--r3:-13deg;--d:0.1s">🖍️<span class="toy-label">crayon</span></span>
+            <span class="toy-item" style="--r1:14deg;--r2:-9deg;--r3:6deg;--d:1.2s">✏️<span class="toy-label">pensil</span></span>
+            <span class="toy-item" style="--r1:-7deg;--r2:12deg;--r3:-4deg;--d:0.5s">🟥<span class="toy-label">penghapus</span></span>
+            <span class="toy-item" style="--r1:5deg;--r2:-13deg;--r3:9deg;--d:0.9s">✏️<span class="toy-label">pensil</span></span>
+          </div>
+        </div>
+        <!-- LANTAI BERANTAKAN -->
+        <div class="toko-floor" id="tokoFloor">
+          <div style="font-size:.7rem;font-weight:800;color:rgba(0,0,0,.4);margin-bottom:4px;text-align:center;">— Lantai —</div>
+        </div>
+        <!-- labels -->
+        <div class="chaos-tags">
+          <span class="chaos-tag" style="border-color:#F9CA24;color:#C7920A;">✏️ Pensil <strong>?</strong></span>
+          <span class="chaos-tag" style="border-color:#FC5C65;color:#C0392B;">🟥 Penghapus <strong>?</strong></span>
+          <span class="chaos-tag" style="border-color:#26de81;color:#1E8449;">🖍️ Crayon <strong>?</strong></span>
+          <span class="chaos-tag" style="border-color:#45AAF2;color:#1A5276;">📏 Penggaris <strong>?</strong></span>
+        </div>
+      </div>
+      <div class="modal-bubble">
+        😵 Wah, <strong>berantakan sekali!</strong> Campur-baur semua!<br>
+        Susah kan, mau tahu alat mana yang <strong>paling banyak</strong> atau <strong>paling sedikit</strong>?<br>
+        Kita perlu cara yang lebih <strong style="color:var(--green-dark)">rapi dan mudah</strong>!<br><br>
+        💡 Solusinya: <strong>Kelompokkan → Buat Diagram → Baca Informasi!</strong>
+      </div>
+      <div class="btn-grp">
+        <button class="btn btng" onclick="closeModal(null,true);showSection('kelompok',document.querySelectorAll('.tab-btn')[1])">Yuk Kelompokkan! 🗂️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="nav-wrap">
+  <button class="tab-btn active" onclick="showSection('intro',this)">🏠 Pendahuluan</button>
+  <button class="tab-btn" onclick="showSection('kelompok',this)">🗂️ Mengelompokkan</button>
+  <button class="tab-btn" onclick="showSection('diagram',this)">📊 Diagram Gambar</button>
+  <button class="tab-btn" onclick="showSection('tabel',this)">📋 Tabel Data</button>
+  <button class="tab-btn" onclick="showSection('kuis',this)">🎯 Kuis Seru</button>
+</div>
+
+<!-- ========== INTRO ========== -->
+<div class="section active" id="sec-intro">
+
+  <!-- STORY SCENE -->
+  <div class="story-scene">
+    <div class="scene-stars" id="sceneStars"></div>
+    <div class="scene-title">Ada Masalah di Toko Serba Ada! 😱</div>
+    <div class="shop-btn-wrap">
+      <div class="shop-glow"></div>
+      <button class="shop-btn" onclick="openModal()" title="Klik untuk lihat toko!">🏪</button>
+    </div>
+    <div class="scene-sub">Klik toko di atas untuk melihat masalahnya!</div>
+    <div class="click-hint">👆 TAP / KLIK TOKO DI ATAS! 👆</div>
+  </div>
+
+  <!-- CPA JOURNEY -->
+  <div class="card cd">
+    <div class="ctitle" style="color:white;">🗺️ Perjalanan Belajar Kita</div>
+    <p style="color:rgba(255,255,255,.75);font-size:.9rem;font-weight:700;margin-bottom:14px;">Kita belajar 3 langkah keren — dari benda nyata sampai tabel angka!</p>
+    <div class="cpa-row">
+      <div class="cpa-c" onclick="showSection('kelompok',document.querySelectorAll('.tab-btn')[1])">
+        <span class="cpa-n">1</span><span class="cpa-ico">📦</span>
+        <div class="cpa-lbl">Kelompokkan!</div>
+        <div class="cpa-desc">Pilah benda nyata ke kotaknya</div>
+        <span class="cpa-bdg">Concrete (C)</span>
+      </div>
+      <div class="cpa-c blue" onclick="showSection('diagram',document.querySelectorAll('.tab-btn')[2])">
+        <span class="cpa-n">2</span><span class="cpa-ico">📊</span>
+        <div class="cpa-lbl">Gambarkan!</div>
+        <div class="cpa-desc">Buat diagram pakai simbol gambar</div>
+        <span class="cpa-bdg">Pictorial (P)</span>
+      </div>
+      <div class="cpa-c orange" onclick="showSection('tabel',document.querySelectorAll('.tab-btn')[3])">
+        <span class="cpa-n">3</span><span class="cpa-ico">🔢</span>
+        <div class="cpa-lbl">Tuliskan!</div>
+        <div class="cpa-desc">Ubah ke tabel angka & baca info!</div>
+        <span class="cpa-bdg">Abstract (A)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUJUAN -->
+  <div class="card cg">
+    <div class="ctitle" style="color:var(--gd)"><span>🎯</span> Yang Akan Kamu Bisa!</div>
+    <div class="tujuan-list">
+      <div class="tujuan-item"><div class="tujuan-num">1</div><div class="tujuan-text">Mengelompokkan benda berdasarkan jenisnya dari situasi nyata di sekitar kelas 🗂️</div></div>
+      <div class="tujuan-item"><div class="tujuan-num">2</div><div class="tujuan-text">Menyajikan data dalam bentuk diagram gambar — satu gambar satu benda! 📊</div></div>
+      <div class="tujuan-item"><div class="tujuan-num">3</div><div class="tujuan-text">Membaca tabel angka dan menarik informasi — mana terbanyak dan tersedikit! 🔍</div></div>
+    </div>
+  </div>
+
+  <!-- FUN FACTS -->
+  <div class="card cp">
+    <div class="ctitle" style="color:var(--purple)"><span>💡</span> Tahukah Kamu?</div>
+    <div class="ff"><div class="ff-i">📊</div><p><strong>Diagram gambar</strong> dipakai banyak orang — petani menghitung panen, dokter mencatat pasien, hingga ilmuwan data!</p></div>
+    <div class="ff"><div class="ff-i">🧠</div><p>Otak kita <strong>60.000x lebih cepat</strong> memproses gambar daripada tulisan. Itu alasan diagram gambar sangat berguna!</p></div>
+    <div class="ff"><div class="ff-i">🔢</div><p>Dengan diagram gambar, kita bisa tahu data <strong>hanya dengan melihat</strong> — tanpa menghitung satu per satu!</p></div>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem">
+    <button class="start-btn" onclick="showSection('kelompok',document.querySelectorAll('.tab-btn')[1])">
+      Ayo Mulai Belajar! 🚀
+    </button>
+  </div>
+</div>
+
+<!-- ========== KELOMPOKKAN ========== -->
+<div class="section" id="sec-kelompok">
+  <div class="card cg">
+    <div class="ctitle" style="color:var(--gd)"><span>🗂️</span> Langkah 1: Mengelompokkan Benda</div>
+    <div class="info-row"><div class="ico">💡</div><p>Klik <strong>benda</strong> (akan bersinar oranye), lalu klik <strong>kotak</strong> yang sesuai jenisnya. Kalau salah — akan goyang! 😄</p></div>
+    <div class="pool-lbl">📦 Benda-benda yang belum dikelompokkan:</div>
+    <div class="benda-pool" id="pool"></div>
+    <div class="kotak-grid">
+      <div class="kotak kotak-pensil" onclick="dropToKotak('pensil')">
+        <div class="klabel" style="color:#C7920A">✏️ Pensil</div>
+        <div class="kotak-items" id="items-pensil"></div>
+        <div class="kcount" id="cnt-pensil" style="color:#C7920A">0</div>
+        <div class="khint">Klik untuk memasukkan pensil!</div>
+      </div>
+      <div class="kotak kotak-penghapus" onclick="dropToKotak('penghapus')">
+        <div class="klabel" style="color:#C0392B">🟥 Penghapus</div>
+        <div class="kotak-items" id="items-penghapus"></div>
+        <div class="kcount" id="cnt-penghapus" style="color:#C0392B">0</div>
+        <div class="khint">Klik untuk memasukkan penghapus!</div>
+      </div>
+      <div class="kotak kotak-crayon" onclick="dropToKotak('crayon')">
+        <div class="klabel" style="color:#1E8449">🖍️ Crayon</div>
+        <div class="kotak-items" id="items-crayon"></div>
+        <div class="kcount" id="cnt-crayon" style="color:#1E8449">0</div>
+        <div class="khint">Klik untuk memasukkan crayon!</div>
+      </div>
+      <div class="kotak kotak-penggaris" onclick="dropToKotak('penggaris')">
+        <div class="klabel" style="color:#1A5276">📏 Penggaris</div>
+        <div class="kotak-items" id="items-penggaris"></div>
+        <div class="kcount" id="cnt-penggaris" style="color:#1A5276">0</div>
+        <div class="khint">Klik untuk memasukkan penggaris!</div>
+      </div>
+    </div>
+    <div class="result-box" id="kelompok-result">
+      <div class="ico">🎉</div><p id="kelompok-result-text"></p>
+    </div>
+    <div class="btn-grp">
+      <button class="btn btno" onclick="resetKelompok()">🔄 Ulangi</button>
+      <button class="btn btng" id="btn-lanjut-diagram" style="display:none" onclick="showSection('diagram',document.querySelectorAll('.tab-btn')[2])">Buat Diagram! 📊</button>
+    </div>
+  </div>
+
+  <div class="card cb">
+    <div class="ctitle" style="color:var(--bd)"><span>🔍</span> Kenapa Harus Dikelompokkan?</div>
+    <div class="ff"><div class="ff-i">😵</div><p>Kalau benda <strong>campur aduk</strong>, susah sekali dihitung dan dibandingkan. Bayangkan mencari pensil di antara ratusan benda lain!</p></div>
+    <div class="ff"><div class="ff-i">✅</div><p>Setelah <strong>dikelompokkan</strong>, kita tinggal hitung satu jenis saja! Lebih mudah, cepat, dan tidak ada yang terlewat.</p></div>
+  </div>
+</div>
+
+<!-- ========== DIAGRAM ========== -->
+<div class="section" id="sec-diagram">
+  <div class="card cb">
+    <div class="ctitle" style="color:var(--bd)"><span>📊</span> Langkah 2: Membuat Diagram Gambar</div>
+    <div class="info-row"><div class="ico">📌</div><p>Tekan tombol <strong>+ Tambah</strong> di bawah untuk menempel gambar ke diagram. Ingat: <strong>1 gambar = 1 benda!</strong></p></div>
+    <div class="diagram-board">
+      <div class="dboard-header">
+        <div class="dboard-title">📊 Papan Diagram Gambar</div>
+        <div class="legend-pill">🖼️ 1 gambar = 1 benda</div>
+      </div>
+      <div class="drow"><div class="dlabel" style="color:#C7920A">✏️ Pensil</div><div class="dcells" id="dcells-pensil"></div><div class="djml" id="djml-pensil" style="color:#C7920A">0</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#C0392B">🟥 Penghapus</div><div class="dcells" id="dcells-penghapus"></div><div class="djml" id="djml-penghapus" style="color:#C0392B">0</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#1E8449">🖍️ Crayon</div><div class="dcells" id="dcells-crayon"></div><div class="djml" id="djml-crayon" style="color:#1E8449">0</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#1A5276">📏 Penggaris</div><div class="dcells" id="dcells-penggaris"></div><div class="djml" id="djml-penggaris" style="color:#1A5276">0</div></div>
+    </div>
+    <div class="add-grid">
+      <button class="add-btn ab-p" onclick="addToChart('pensil')">+ ✏️ Pensil (<span id="rem-pensil">5</span>)</button>
+      <button class="add-btn ab-h" onclick="addToChart('penghapus')">+ 🟥 Penghapus (<span id="rem-penghapus">3</span>)</button>
+      <button class="add-btn ab-c" onclick="addToChart('crayon')">+ 🖍️ Crayon (<span id="rem-crayon">4</span>)</button>
+      <button class="add-btn ab-g" onclick="addToChart('penggaris')">+ 📏 Penggaris (<span id="rem-penggaris">2</span>)</button>
+    </div>
+    <div class="result-box" id="diagram-hint" style="margin-top:1rem">
+      <div class="ico" id="diagram-hint-icon">💡</div><p id="diagram-hint-text"></p>
+    </div>
+    <div class="btn-grp">
+      <button class="btn btno" onclick="resetDiagram()">🔄 Reset</button>
+      <button class="btn btng" id="btn-lanjut-tabel" style="display:none" onclick="showSection('tabel',document.querySelectorAll('.tab-btn')[3])">Lihat Tabel Data! 📋</button>
+    </div>
+  </div>
+
+  <div class="card co">
+    <div class="ctitle" style="color:#A04000"><span>📖</span> Cara Membaca Diagram</div>
+    <div class="ff"><div class="ff-i">📏</div><p><strong>Baris terpanjang</strong> = benda yang <strong style="color:var(--gd)">PALING BANYAK</strong>! Semakin panjang, semakin banyak.</p></div>
+    <div class="ff"><div class="ff-i">📐</div><p><strong>Baris terpendek</strong> = benda yang <strong style="color:var(--red)">PALING SEDIKIT</strong>! Kita langsung tahu tanpa menghitung ulang.</p></div>
+    <div class="ff"><div class="ff-i">🔢</div><p>Angka di ujung kanan setiap baris menunjukkan <strong>berapa banyak</strong> benda dalam kelompok itu.</p></div>
+  </div>
+</div>
+
+<!-- ========== TABEL ========== -->
+<div class="section" id="sec-tabel">
+  <div class="tabel-hero">
+    <h2>🔢 Langkah 3: Tabel Data!</h2>
+    <p>Kita ubah diagram menjadi tabel angka — cara termudah membandingkan data!</p>
+  </div>
+
+  <!-- DIAGRAM GAMBAR (review) -->
+  <div class="card cb">
+    <div class="ctitle" style="color:var(--bd)"><span>📊</span> Ingat Diagram Gambar Kita?</div>
+    <div class="diagram-board" style="margin-bottom:0">
+      <div class="dboard-header">
+        <div class="dboard-title">📊 Hasil Diagram Gambar</div>
+        <div class="legend-pill">🖼️ 1 gambar = 1 benda</div>
+      </div>
+      <div class="drow"><div class="dlabel" style="color:#C7920A">✏️ Pensil</div><div class="dcells">
+        <div class="dcell pensil">✏️</div><div class="dcell pensil" style="animation-delay:.06s">✏️</div><div class="dcell pensil" style="animation-delay:.12s">✏️</div><div class="dcell pensil" style="animation-delay:.18s">✏️</div><div class="dcell pensil" style="animation-delay:.24s">✏️</div>
+      </div><div class="djml" style="color:#C7920A">5</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#C0392B">🟥 Penghapus</div><div class="dcells">
+        <div class="dcell penghapus">🟥</div><div class="dcell penghapus" style="animation-delay:.06s">🟥</div><div class="dcell penghapus" style="animation-delay:.12s">🟥</div>
+      </div><div class="djml" style="color:#C0392B">3</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#1E8449">🖍️ Crayon</div><div class="dcells">
+        <div class="dcell crayon">🖍️</div><div class="dcell crayon" style="animation-delay:.06s">🖍️</div><div class="dcell crayon" style="animation-delay:.12s">🖍️</div><div class="dcell crayon" style="animation-delay:.18s">🖍️</div>
+      </div><div class="djml" style="color:#1E8449">4</div></div>
+      <hr class="dsep">
+      <div class="drow"><div class="dlabel" style="color:#1A5276">📏 Penggaris</div><div class="dcells">
+        <div class="dcell penggaris">📏</div><div class="dcell penggaris" style="animation-delay:.06s">📏</div>
+      </div><div class="djml" style="color:#1A5276">2</div></div>
+    </div>
+  </div>
+
+  <!-- TABEL ANGKA INTERAKTIF -->
+  <div class="angka-tabel">
+    <div class="ctitle"><span>🔢</span> Tabel Angka</div>
+    <p style="font-size:.88rem;font-weight:700;color:var(--tl);margin-bottom:1rem;">Data dari diagram gambar kita ubah menjadi angka. Klik baris untuk melihat detailnya!</p>
+
+    <!-- row pensil -->
+    <div class="angka-row" style="cursor:pointer" onclick="toggleAngkaDetail('ad-pensil')" title="Klik untuk detail">
+      <div class="angka-label" style="background:#FFFDE7;color:#C7920A;">✏️ Pensil</div>
+      <div class="angka-bar-wrap">
+        <div class="angka-bar-bg">
+          <div class="angka-bar-fill" id="abar-pensil" style="width:0%;background:linear-gradient(90deg,#F9CA24,#F39C12)">
+          </div>
+          <span class="angka-num" style="color:#C7920A">5</span>
+        </div>
+      </div>
+      <div class="angka-end" style="background:#FFFDE7;color:#C7920A;">1️⃣ Pertama</div>
+    </div>
+    <div id="ad-pensil" style="display:none;background:#FFFDE7;border-radius:0 0 var(--rs) var(--rs);padding:10px 14px;margin-top:-10px;margin-bottom:8px;font-size:.85rem;font-weight:700;color:#C7920A;border:2px solid #F9CA24;border-top:none;">
+      📦 Pensil ada <strong>5 buah</strong> — urutan ke-1! Baris di diagram adalah yang <strong>paling panjang</strong>! 🏆
+    </div>
+
+    <!-- row crayon -->
+    <div class="angka-row" style="cursor:pointer" onclick="toggleAngkaDetail('ad-crayon')">
+      <div class="angka-label" style="background:#E8F5E9;color:#1E8449;">🖍️ Crayon</div>
+      <div class="angka-bar-wrap">
+        <div class="angka-bar-bg">
+          <div class="angka-bar-fill" id="abar-crayon" style="width:0%;background:linear-gradient(90deg,#26de81,#2ECC71)"></div>
+          <span class="angka-num" style="color:#1E8449">4</span>
+        </div>
+      </div>
+      <div class="angka-end" style="background:#E8F5E9;color:#1E8449;">2️⃣ Kedua</div>
+    </div>
+    <div id="ad-crayon" style="display:none;background:#E8F5E9;border-radius:0 0 var(--rs) var(--rs);padding:10px 14px;margin-top:-10px;margin-bottom:8px;font-size:.85rem;font-weight:700;color:#1E8449;border:2px solid #26de81;border-top:none;">
+      📦 Crayon ada <strong>4 buah</strong> — urutan ke-2! Selisih 1 buah dengan pensil.
+    </div>
+
+    <!-- row penghapus -->
+    <div class="angka-row" style="cursor:pointer" onclick="toggleAngkaDetail('ad-penghapus')">
+      <div class="angka-label" style="background:#FFF0EF;color:#C0392B;">🟥 Penghapus</div>
+      <div class="angka-bar-wrap">
+        <div class="angka-bar-bg">
+          <div class="angka-bar-fill" id="abar-penghapus" style="width:0%;background:linear-gradient(90deg,#FC5C65,#E74C3C)"></div>
+          <span class="angka-num" style="color:#C0392B">3</span>
+        </div>
+      </div>
+      <div class="angka-end" style="background:#FFF0EF;color:#C0392B;">3️⃣ Ketiga</div>
+    </div>
+    <div id="ad-penghapus" style="display:none;background:#FFF0EF;border-radius:0 0 var(--rs) var(--rs);padding:10px 14px;margin-top:-10px;margin-bottom:8px;font-size:.85rem;font-weight:700;color:#C0392B;border:2px solid #FC5C65;border-top:none;">
+      📦 Penghapus ada <strong>3 buah</strong> — urutan ke-3!
+    </div>
+
+    <!-- row penggaris -->
+    <div class="angka-row" style="cursor:pointer" onclick="toggleAngkaDetail('ad-penggaris')">
+      <div class="angka-label" style="background:#EFF8FF;color:#1A5276;">📏 Penggaris</div>
+      <div class="angka-bar-wrap">
+        <div class="angka-bar-bg">
+          <div class="angka-bar-fill" id="abar-penggaris" style="width:0%;background:linear-gradient(90deg,#45AAF2,#3498DB)"></div>
+          <span class="angka-num" style="color:#1A5276">2</span>
+        </div>
+      </div>
+      <div class="angka-end" style="background:#EFF8FF;color:#1A5276;">4️⃣ Keempat</div>
+    </div>
+    <div id="ad-penggaris" style="display:none;background:#EFF8FF;border-radius:0 0 var(--rs) var(--rs);padding:10px 14px;margin-top:-10px;margin-bottom:8px;font-size:.85rem;font-weight:700;color:#1A5276;border:2px solid #45AAF2;border-top:none;">
+      📦 Penggaris ada <strong>2 buah</strong> — urutan ke-4! Baris di diagram adalah yang <strong>paling pendek</strong>. 📉
+    </div>
+
+    <div style="text-align:center;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--tl);">👆 Klik setiap baris untuk melihat penjelasannya!</div>
+  </div>
+
+  <!-- TABEL LENGKAP -->
+  <div class="card">
+    <div class="ctitle" style="color:var(--gd)"><span>📋</span> Tabel Data Lengkap</div>
+    <div class="dtable-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>🎒 Nama Benda</th>
+            <th>📊 Diagram</th>
+            <th>🔢 Jumlah</th>
+            <th>🏆 Urutan</th>
+            <th>🏷️ Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="rbest">
+            <td>✏️ Pensil</td>
+            <td><div style="display:flex;gap:2px;flex-wrap:wrap">
+              <span style="background:#FFF9C4;border:1.5px solid #F9CA24;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✏️</span>
+              <span style="background:#FFF9C4;border:1.5px solid #F9CA24;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✏️</span>
+              <span style="background:#FFF9C4;border:1.5px solid #F9CA24;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✏️</span>
+              <span style="background:#FFF9C4;border:1.5px solid #F9CA24;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✏️</span>
+              <span style="background:#FFF9C4;border:1.5px solid #F9CA24;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">✏️</span>
+            </div></td>
+            <td style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--gd)">5</td>
+            <td>1️⃣</td>
+            <td><span class="tag tbest">🏆 Terbanyak</span></td>
+          </tr>
+          <tr>
+            <td>🖍️ Crayon</td>
+            <td><div style="display:flex;gap:2px;flex-wrap:wrap">
+              <span style="background:#E8F5E9;border:1.5px solid #26de81;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🖍️</span>
+              <span style="background:#E8F5E9;border:1.5px solid #26de81;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🖍️</span>
+              <span style="background:#E8F5E9;border:1.5px solid #26de81;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🖍️</span>
+              <span style="background:#E8F5E9;border:1.5px solid #26de81;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🖍️</span>
+            </div></td>
+            <td style="font-family:'Fredoka One',cursive;font-size:1.5rem">4</td>
+            <td>2️⃣</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>🟥 Penghapus</td>
+            <td><div style="display:flex;gap:2px;flex-wrap:wrap">
+              <span style="background:#FDECEA;border:1.5px solid #FC5C65;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🟥</span>
+              <span style="background:#FDECEA;border:1.5px solid #FC5C65;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🟥</span>
+              <span style="background:#FDECEA;border:1.5px solid #FC5C65;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">🟥</span>
+            </div></td>
+            <td style="font-family:'Fredoka One',cursive;font-size:1.5rem">3</td>
+            <td>3️⃣</td>
+            <td></td>
+          </tr>
+          <tr class="rleast">
+            <td>📏 Penggaris</td>
+            <td><div style="display:flex;gap:2px;flex-wrap:wrap">
+              <span style="background:#E3F2FD;border:1.5px solid #45AAF2;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">📏</span>
+              <span style="background:#E3F2FD;border:1.5px solid #45AAF2;border-radius:5px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">📏</span>
+            </div></td>
+            <td style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--red)">2</td>
+            <td>4️⃣</td>
+            <td><span class="tag tleast">📉 Tersedikit</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CARA BACA TABEL -->
+  <div class="card co">
+    <div class="ctitle" style="color:#A04000"><span>🔍</span> Cara Membaca Tabel Angka</div>
+    <div class="ff"><div class="ff-i">⬆️</div><p><strong>Angka TERBESAR</strong> = benda paling banyak! Pensil punya angka <span style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--gd)">5</span> — urutan 1! 🥇</p></div>
+    <div class="ff"><div class="ff-i">⬇️</div><p><strong>Angka TERKECIL</strong> = benda paling sedikit! Penggaris hanya <span style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--red)">2</span> — urutan terakhir! 📉</p></div>
+    <div class="ff"><div class="ff-i">🧮</div><p>Total semua: <span style="font-family:'Fredoka One',cursive">5 + 4 + 3 + 2 = </span><span style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--purple)">14</span> buah alat tulis!</p></div>
+  </div>
+
+  <!-- 3 cara -->
+  <div class="card cd">
+    <div class="ctitle" style="color:white"><span>🌟</span> 3 Cara Melihat Data yang Sama!</div>
+    <p style="color:rgba(255,255,255,.75);font-size:.9rem;font-weight:700;margin-bottom:14px;">Ketiganya menunjukkan informasi yang SAMA — hanya bentuknya yang berbeda!</p>
+    <div class="cpa-compare">
+      <div class="cpa-box c">
+        <span class="cpa-box-ico">📦</span>
+        <div class="cpa-box-title" style="color:var(--gd)">Benda Nyata</div>
+        <div class="cpa-box-sub">Pegang & rasakan langsung</div>
+        <span class="cpa-bdg2" style="background:var(--green)">Konkret (C)</span>
+      </div>
+      <div class="cpa-box p">
+        <span class="cpa-box-ico">📊</span>
+        <div class="cpa-box-title" style="color:var(--bd)">Diagram Gambar</div>
+        <div class="cpa-box-sub">Lihat & bandingkan lewat simbol</div>
+        <span class="cpa-bdg2" style="background:var(--blue)">Piktorial (P)</span>
+      </div>
+      <div class="cpa-box a">
+        <span class="cpa-box-ico">🔢</span>
+        <div class="cpa-box-title" style="color:#A04000">Tabel Angka</div>
+        <div class="cpa-box-sub">Hitung & bandingkan dengan angka</div>
+        <span class="cpa-bdg2" style="background:var(--orange)">Abstrak (A)</span>
+      </div>
+    </div>
+    <div class="btn-grp" style="margin-top:1.4rem">
+      <button class="btn btng" onclick="showSection('kuis',document.querySelectorAll('.tab-btn')[4])">Siap Kuis? 🎯</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== KUIS ========== -->
+<div class="section" id="sec-kuis">
+  <div id="kuis-container" class="card" style="border:2.5px solid #FAD7A0">
+    <div class="kuis-topbar">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:1.8rem">🎯</span><div class="kuis-title">Kuis Seru!</div></div>
+      <div class="score-pill" id="score-display">⭐ 0 poin</div>
+    </div>
+    <div class="prog-row"><span id="progress-label">Soal 0 dari 7</span><span id="progress-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div id="question-area"></div>
+  </div>
+  <div class="kuis-result" id="kuis-result">
+    <span class="result-emo" id="result-emoji">🎉</span>
+    <div class="result-title" id="result-title">Luar Biasa!</div>
+    <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+    <div class="result-score" id="result-score"></div>
+    <div class="res-bar"><div class="res-bar-fill" id="result-bar-fill" style="width:0%"></div></div>
+    <div class="btn-grp" style="margin-top:1.6rem">
+      <button class="btn btno" onclick="restartKuis()">🔄 Coba Lagi</button>
+      <button class="btn btng" onclick="showSection('intro',document.querySelectorAll('.tab-btn')[0])">🏠 Ke Awal</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ===== STARFIELD ===== */
+(function(){
+  const c=document.getElementById('starfield');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H,stars=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<120;i++){
+    stars.push({x:Math.random()*2000,y:Math.random()*600,r:.4+Math.random()*1.8,
+      op:Math.random(),dop:(Math.random()*.02+.005)*(Math.random()>.5?1:-1)});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.op+=s.dop;
+      if(s.op<0||s.op>1)s.dop*=-1;
+      ctx.globalAlpha=s.op;
+      ctx.fillStyle='white';
+      ctx.beginPath();ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== SCENE STARS ===== */
+(function(){
+  const el=document.getElementById('sceneStars');
+  if(!el)return;
+  for(let i=0;i<30;i++){
+    const s=document.createElement('div');
+    s.className='ss';
+    const sz=1+Math.random()*3;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;
+    el.appendChild(s);
+  }
+})();
+
+/* ===== FLOOR ITEMS ===== */
+(function(){
+  const floor=document.getElementById('tokoFloor');
+  if(!floor)return;
+  const items=['✏️','🖍️','📏','🟥','✏️','🖍️','✏️','🟥','📏','🖍️','✏️','📏','🟥','🖍️','✏️'];
+  const positions=[
+    {top:10,left:5},{top:20,left:18},{top:8,left:32},{top:30,left:45},{top:12,left:58},{top:25,left:70},{top:5,left:82},
+    {top:45,left:10},{top:50,left:25},{top:38,left:40},{top:52,left:55},{top:42,left:68},{top:48,left:80},
+    {top:65,left:15},{top:60,left:50}
+  ];
+  items.forEach((e,i)=>{
+    const d=document.createElement('div');
+    d.className='floor-item';
+    const r=(-30+Math.random()*60).toFixed(0);
+    const pos=positions[i%positions.length];
+    d.style.cssText=`left:${pos.left}%;top:${pos.top}%;--r:${r}deg;--d:${(Math.random()*1.5).toFixed(2)}s;font-size:${14+Math.random()*10}px;`;
+    d.textContent=e;
+    floor.appendChild(d);
+  });
+})();
+
+/* ===== MODAL ===== */
+function openModal(){
+  document.getElementById('tokoModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e,force){
+  if(force||e.target===document.getElementById('tokoModal')){
+    document.getElementById('tokoModal').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+/* ===== NAV ===== */
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='tabel')setTimeout(animateAngkaBars,400);
+  if(id==='kuis'&&currentQ===0&&score===0)renderQuestion();
+}
+
+/* ===== ANGKA BARS ===== */
+function animateAngkaBars(){
+  const max=5;
+  const data={pensil:5,crayon:4,penghapus:3,penggaris:2};
+  Object.keys(data).forEach((k,i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById('abar-'+k);
+      if(el)el.style.width=Math.round(data[k]/max*100)+'%';
+    },i*150);
+  });
+}
+function toggleAngkaDetail(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.style.display=el.style.display==='none'?'block':'none';
+}
+
+/* ===== KELOMPOKKAN ===== */
+const DATA={pensil:{emoji:'✏️',count:5,label:'Pensil'},penghapus:{emoji:'🟥',count:3,label:'Penghapus'},crayon:{emoji:'🖍️',count:4,label:'Crayon'},penggaris:{emoji:'📏',count:2,label:'Penggaris'}};
+let counts={pensil:0,penghapus:0,crayon:0,penggaris:0};
+const maxCounts={pensil:5,penghapus:3,crayon:4,penggaris:2};
+let selBenda=null,pool=[];
+
+function buildPool(){pool=[];Object.keys(DATA).forEach(t=>{for(let i=0;i<DATA[t].count;i++)pool.push(t);});for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}}
+function renderPool(){
+  const pe=document.getElementById('pool');pe.innerHTML='';
+  pool.forEach(type=>{
+    const el=document.createElement('div');el.className='benda-item '+type;
+    el.textContent=DATA[type].emoji;el.title=DATA[type].label;
+    el.onclick=()=>{document.querySelectorAll('.benda-item').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');selBenda={el,type};};
+    pe.appendChild(el);
+  });
+}
+function dropToKotak(type){
+  if(!selBenda){const k=document.getElementById('kotak-'+type);k.classList.add('lit');setTimeout(()=>k.classList.remove('lit'),350);return;}
+  if(selBenda.type!==type){selBenda.el.style.animation='shake .4s';setTimeout(()=>{if(selBenda)selBenda.el.style.animation='';},400);return;}
+  const ie=document.getElementById('items-'+type);const m=document.createElement('span');
+  m.style.cssText='font-size:18px;animation:popIn .35s cubic-bezier(.34,1.56,.64,1)';m.textContent=DATA[type].emoji;ie.appendChild(m);
+  counts[type]++;document.getElementById('cnt-'+type).textContent=counts[type];
+  selBenda.el.remove();selBenda=null;
+  if(Object.keys(counts).every(k=>counts[k]===maxCounts[k])){
+    const r=document.getElementById('kelompok-result');r.classList.add('show');
+    document.getElementById('kelompok-result-text').innerHTML='<strong>Keren banget! 🎉</strong> Semua benda dikelompokkan dengan benar!<br>✏️ Pensil: <strong>5</strong> | 🟥 Penghapus: <strong>3</strong> | 🖍️ Crayon: <strong>4</strong> | 📏 Penggaris: <strong>2</strong>';
+    document.getElementById('btn-lanjut-diagram').style.display='inline-flex';
+  }
+}
+function resetKelompok(){
+  counts={pensil:0,penghapus:0,crayon:0,penggaris:0};selBenda=null;
+  ['pensil','penghapus','crayon','penggaris'].forEach(t=>{document.getElementById('items-'+t).innerHTML='';document.getElementById('cnt-'+t).textContent='0';});
+  document.getElementById('kelompok-result').classList.remove('show');
+  document.getElementById('btn-lanjut-diagram').style.display='none';
+  buildPool();renderPool();
+}
+const ss=document.createElement('style');ss.textContent='@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}';document.head.appendChild(ss);
+buildPool();renderPool();
+
+/* ===== DIAGRAM ===== */
+const cC={pensil:0,penghapus:0,crayon:0,penggaris:0};
+const cMax={pensil:5,penghapus:3,crayon:4,penggaris:2};
+const cEmoji={pensil:'✏️',penghapus:'🟥',crayon:'🖍️',penggaris:'📏'};
+function addToChart(type){
+  if(cC[type]>=cMax[type]){showDH('⚠️',`${DATA[type].label} sudah penuh! (${cMax[type]} benda)`);return;}
+  cC[type]++;
+  const cells=document.getElementById('dcells-'+type);
+  const cell=document.createElement('div');cell.className='dcell '+type;cell.textContent=cEmoji[type];cell.style.animationDelay=(cC[type]*.06)+'s';cells.appendChild(cell);
+  document.getElementById('djml-'+type).textContent=cC[type];
+  document.getElementById('rem-'+type).textContent=cMax[type]-cC[type];
+  if(cC[type]===cMax[type])showDH('✅',`<strong>${DATA[type].label}</strong> lengkap! ${cC[type]} gambar = ${cC[type]} benda 🎉`);
+  if(Object.keys(cC).every(k=>cC[k]===cMax[k])){
+    setTimeout(()=>{showDH('🏆','<strong>Diagram selesai!</strong> Baris <strong style="color:#C7920A">Pensil</strong> paling panjang → <strong style="color:#27AE60">PALING BANYAK</strong>! Baris <strong style="color:#1A5276">Penggaris</strong> paling pendek → <strong style="color:#E74C3C">PALING SEDIKIT</strong>!');document.getElementById('btn-lanjut-tabel').style.display='inline-flex';},400);
+  }
+}
+function showDH(icon,text){const h=document.getElementById('diagram-hint');h.classList.add('show');document.getElementById('diagram-hint-icon').textContent=icon;document.getElementById('diagram-hint-text').innerHTML=text;}
+function resetDiagram(){
+  Object.keys(cC).forEach(k=>cC[k]=0);
+  ['pensil','penghapus','crayon','penggaris'].forEach(t=>{document.getElementById('dcells-'+t).innerHTML='';document.getElementById('djml-'+t).textContent='0';document.getElementById('rem-'+t).textContent=cMax[t];});
+  document.getElementById('diagram-hint').classList.remove('show');document.getElementById('btn-lanjut-tabel').style.display='none';
+}
+
+/* ===== KUIS ===== */
+const questions=[
+  {q:"Dari diagram gambar, baris mana yang PALING PANJANG?",visual:true,opts:["✏️ Pensil (5 gambar)","🟥 Penghapus (3 gambar)","🖍️ Crayon (4 gambar)","📏 Penggaris (2 gambar)"],ans:0,explain:"Baris Pensil paling panjang karena ada 5 gambar — pensil paling banyak! 🏆"},
+  {q:"Benda apa yang PALING SEDIKIT?",visual:false,opts:["✏️ Pensil","🟥 Penghapus","🖍️ Crayon","📏 Penggaris"],ans:3,explain:"Penggaris hanya ada 2 — paling sedikit! Baris penggaris juga paling pendek. 📏"},
+  {q:"Kalau 1 gambar = 1 benda, berapa banyak penghapus?",visual:true,opts:["2 buah","3 buah","4 buah","5 buah"],ans:1,explain:"Di baris Penghapus ada 3 gambar, jadi penghapus ada 3 buah! ✅"},
+  {q:"Berapa JUMLAH SEMUA alat tulis?",visual:false,opts:["10 buah","12 buah","14 buah","16 buah"],ans:2,explain:"5 + 4 + 3 + 2 = 14 buah! Kamu jago berhitung! 🔢"},
+  {q:"Kalau ditambah 2 crayon lagi, crayon jadi berapa?",visual:false,opts:["4 buah","5 buah","6 buah","7 buah"],ans:2,explain:"Crayon awalnya 4, ditambah 2 jadi 4 + 2 = 6! 🖍️"},
+  {q:"Di tabel angka, angka mana yang TERBESAR?",visual:false,opts:["Angka 2 (Penggaris)","Angka 3 (Penghapus)","Angka 4 (Crayon)","Angka 5 (Pensil)"],ans:3,explain:"Angka 5 (Pensil) adalah yang terbesar → urutan pertama! 🏆"},
+  {q:"Urutan dari TERBANYAK ke TERSEDIKIT yang benar?",visual:false,opts:["Pensil(5) > Crayon(4) > Penghapus(3) > Penggaris(2)","Crayon(4) > Pensil(5) > Penghapus(3) > Penggaris(2)","Pensil(5) > Penghapus(3) > Crayon(4) > Penggaris(2)","Semua jumlahnya sama"],ans:0,explain:"Betul! Pensil(5) > Crayon(4) > Penghapus(3) > Penggaris(2). 🌟"},
+];
+let currentQ=0,score=0,answered=false;
+
+function renderQuestion(){
+  const q=questions[currentQ];answered=false;
+  const pct=Math.round(currentQ/questions.length*100);
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-label').textContent='Soal '+currentQ+' dari '+questions.length;
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('score-display').textContent='⭐ '+score+' poin';
+  const d=[['✏️','Pensil','#FFF9C4','#F9CA24',5],['🟥','Penghapus','#FDECEA','#FC5C65',3],['🖍️','Crayon','#E8F5E9','#26de81',4],['📏','Penggaris','#E3F2FD','#45AAF2',2]];
+  const vis=q.visual?`<div class="mini-diag">${d.map(([e,l,bg,bd,n])=>`<div class="qdr"><div class="qdl">${e} ${l}</div><div class="qcells">${Array(n).fill(`<div class="qcell" style="background:${bg};border-color:${bd}">${e}</div>`).join('')}</div><strong>${n}</strong></div>`).join('')}</div>`:'';
+  const lbl=['🅰️','🅱️','🆎','🅾️'];
+  const opts=q.opts.map((o,i)=>`<button class="opt" onclick="answerQ(${i})" id="opt-${i}"><span style="font-size:1.1rem">${lbl[i]}</span>${o}</button>`).join('');
+  document.getElementById('question-area').innerHTML=`<div class="qcard"><div class="qnum">Soal ${currentQ+1} dari ${questions.length}</div><div class="qtext">${q.q}</div>${vis}<div class="opts">${opts}</div><div class="fbmsg fb-ok" id="fb-ok"><span style="font-size:1.3rem">🎉</span><div><strong>Benar!</strong> ${q.explain}</div></div><div class="fbmsg fb-ng" id="fb-ng"><span style="font-size:1.3rem">😅</span><div><strong>Belum tepat...</strong> ${q.explain}</div></div></div><div class="btn-grp" id="next-btn" style="display:none"><button class="btn btng" onclick="nextQ()">${currentQ<questions.length-1?'Soal Berikutnya →':'Lihat Hasilku! 🏆'}</button></div>`;
+}
+function answerQ(idx){
+  if(answered)return;answered=true;
+  const q=questions[currentQ];
+  const opts=document.querySelectorAll('.opt');opts.forEach(o=>o.disabled=true);
+  if(idx===q.ans){opts[idx].classList.add('correct');document.getElementById('fb-ok').classList.add('show');score+=10;}
+  else{opts[idx].classList.add('wrong');opts[q.ans].classList.add('correct');document.getElementById('fb-ng').classList.add('show');}
+  document.getElementById('next-btn').style.display='flex';
+  document.getElementById('score-display').textContent='⭐ '+score+' poin';
+}
+function nextQ(){currentQ++;if(currentQ>=questions.length)showResult();else renderQuestion();}
+function showResult(){
+  document.getElementById('kuis-container').style.display='none';
+  const res=document.getElementById('kuis-result');res.classList.add('show');
+  const pct=score/(questions.length*10);
+  let emoji,title,stars;
+  if(pct>=.9){emoji='🏆';title='LUAR BIASA! Kamu Juara!';stars='⭐⭐⭐';}
+  else if(pct>=.7){emoji='🎉';title='Keren Banget!';stars='⭐⭐⭐';}
+  else if(pct>=.5){emoji='😊';title='Bagus! Terus Semangat!';stars='⭐⭐';}
+  else{emoji='💪';title='Ayo Coba Lagi!';stars='⭐';}
+  document.getElementById('result-emoji').textContent=emoji;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-stars').textContent=stars;
+  document.getElementById('result-score').textContent='Kamu dapat '+score+' dari '+(questions.length*10)+' poin';
+  document.getElementById('progress-fill').style.width='100%';
+  document.getElementById('progress-label').textContent='Selesai! '+questions.length+' soal';
+  document.getElementById('progress-pct').textContent='100%';
+  setTimeout(()=>{document.getElementById('result-bar-fill').style.width=Math.round(pct*100)+'%';},300);
+  if(pct>=.7)launchConfetti();
+}
+function restartKuis(){currentQ=0;score=0;answered=false;document.getElementById('kuis-container').style.display='block';document.getElementById('kuis-result').classList.remove('show');renderQuestion();}
+
+/* ===== CONFETTI ===== */
+function launchConfetti(){
+  const w=document.createElement('div');w.className='confetti-wrap';document.body.appendChild(w);
+  const cols=['#FFD700','#FF6B9D','#2ECC71','#3498DB','#F39C12','#9B59B6','#1ABC9C'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');
+    const c=cols[Math.floor(Math.random()*cols.length)];
+    const sz=5+Math.random()*9;
+    p.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;animation:cf ${1.5+Math.random()*2}s ease-in ${Math.random()*.8}s forwards;`;
+    w.appendChild(p);
+  }
+  const cs=document.createElement('style');cs.textContent='@keyframes cf{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}';document.head.appendChild(cs);
+  setTimeout(()=>w.remove(),4500);
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
